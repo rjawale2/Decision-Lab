@@ -2,7 +2,7 @@
 
 An interactive product analytics portfolio by **Radha Jawale**. I built it to show how I use data to decide what to investigate, what to test, and how to measure whether a change worked.
 
-[Open The Decision Lab](https://rjawale2.github.io/decision-lab/)
+[Open The Decision Lab]([https://rjawale2.github.io/decision-lab/](https://rjawale2.github.io/Decision-Lab/))
 
 ## Explore the cases
 
