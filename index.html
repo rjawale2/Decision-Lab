@@ -1,91 +1,305 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore three interactive analytics cases by Radha Jawale, from the business question to the decision.">
-  <meta name="theme-color" content="#f8f7f3">
-  <title>The Decision Lab | Radha Jawale</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore how Radha Jawale investigates product problems and turns evidence into decisions.">
+<title>The Decision Lab · Radha Jawale</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+:root{
+  --bg:#f3f5f8;--paper:#fff;--ink:#182b46;--muted:#52647c;
+  --navy:#183d6a;--soft:#edf3fa;--line:#dce3ed;--gold:#ac8045;
+  --sans:"Instrument Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font:16px/1.6 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--navy);text-underline-offset:5px}
+a:hover{color:#5175a0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bd8d4f;outline-offset:5px}
+button{font:inherit}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font:400 3rem/1.1 var(--serif);letter-spacing:-.02em}
+h3{font-size:1.05rem;line-height:1.4}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.skip{position:absolute;top:-100px;background:#fff;padding:10px;z-index:5}
+.skip:focus{top:5px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1rem;letter-spacing:-.035em;text-decoration:none}
+.top nav{display:flex;gap:25px;font-size:.875rem}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--navy)}
+.profile{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 0}
+.profile h2{font:700 1.1rem/1.5 var(--sans);letter-spacing:-.02em}
+.role{color:var(--muted);font-size:.875rem;margin-top:2px}
+.profile-links{display:flex;gap:10px;font-size:.82rem}
+.profile-links a{display:inline-block;padding:6px 13px;border:1px solid #d1dae6;border-radius:6px;text-decoration:none;background:#ffffff85}
+.profile-links a:hover{background:white;border-color:#879eb9}
+
+.intro{padding:34px 40px 36px;background:linear-gradient(115deg,#152c49 0%,#1d456d 100%);border:1px solid #254668;border-radius:14px;color:#fff;box-shadow:0 12px 30px #1b365a0b;margin-bottom:31px}
+.eyebrow{font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:12px}
+.intro .eyebrow{color:#dec59f}
+.intro h1{font-size:clamp(2.6rem,4.5vw,3.8rem);max-width:790px;line-height:1.08;letter-spacing:-.02em;margin-bottom:17px;color:#fff}
+.intro>p:last-child{max-width:760px;color:#d9e4f1;font-size:1rem;line-height:1.7}
+.choose-title{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:13px}
+.choose-title h2{font:600 1rem/1.5 var(--sans);letter-spacing:-.015em}
+.choose-title p{font-size:.8rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}
+.cards button{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;color:var(--ink);border:1px solid #d5dfec;border-top:3px solid #d5dfec;border-radius:10px;background:#fff;padding:16px 18px 18px;cursor:pointer;transition:box-shadow .18s,transform .18s,border-color .18s}
+.card-category{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cards strong{font-size:1.03rem;line-height:1.35;letter-spacing:-.02em}
+.cards span{font-size:.82rem;color:var(--muted);line-height:1.5}
+.cards button[aria-pressed="true"]{border-color:#9bb0cb;border-top-color:var(--navy);background:#fdfefe;box-shadow:0 5px 15px #183d6a0b}
+.cards button[aria-pressed="true"] .card-category{color:var(--navy)}
+.cards button:hover{transform:translateY(-3px);border-color:#92a9c4;box-shadow:0 8px 18px #183d6a0d}
+
+.case{border:1px solid #d5deeb;border-radius:14px;background:#fff;box-shadow:0 8px 35px #16345406;padding:28px 30px;scroll-margin-top:20px}
+.case-top{display:flex;justify-content:space-between;align-items:end;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.case-top .eyebrow{font-size:.7rem;letter-spacing:.055em;color:#6a7b90;margin-bottom:7px}
+.case-top h2{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.15;max-width:750px;letter-spacing:-.015em}
+.case-top>p{font-size:.75rem;color:var(--muted);white-space:nowrap;padding-bottom:4px}
+.columns{display:grid;grid-template-columns:.95fr 1.05fr;align-items:start;gap:31px}
+.evidence{min-width:0;background:#f6f8fb;border:1px solid #e2e8f0;border-radius:9px;padding:20px}
+.chart-title{font-size:1rem;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+.chart-caption{font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:17px}
+.filters{margin:0 0 19px;padding:0;border:0;min-width:0}
+.filters legend{font-size:.77rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+#filters{display:flex;flex-wrap:wrap;gap:5px}
+.filters button{padding:5px 10px;border:1px solid #d1dce9;border-radius:5px;background:white;color:var(--navy);font-size:.78rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}
+.filters button:hover{border-color:#6686ae}
+.bar{margin-top:17px}
+.bar-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:.84rem}
+.bar-label strong{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{display:block;height:13px;background:#e0e7f1;border-radius:3px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:3px;background:#8ca6c6}
+.selected .fill{background:linear-gradient(90deg,#244e7d,#527cab)}
+.chart-note{font-size:.77rem;color:var(--muted);line-height:1.6;margin-top:18px;padding-top:13px;border-top:1px solid #dde5ef}
+.reasoning{display:grid;gap:17px}
+.reasoning h3{font-size:.72rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.reasoning p{font-size:.91rem;line-height:1.65;color:#3b4d65}
+.reasoning>div:first-child{padding-bottom:13px;border-bottom:1px solid #e5eaf1}
+.decision{padding:13px 15px;border:1px solid #d7e2f0;border-left:3px solid #9d7847;border-radius:0 7px 7px 0;background:#f0f5fb}
+.method{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}
+.method>summary{font-weight:600;color:var(--navy);font-size:.86rem;cursor:pointer}
+.technical{max-width:88ch;padding-top:8px}
+.technical h3{font-size:.94rem;margin:15px 0 5px}
+.technical p,.technical li{font-size:.9rem;line-height:1.7;color:var(--muted)}
+.technical ul{padding-left:20px;margin:7px 0}
+.source-links{display:flex;gap:15px;flex-wrap:wrap;font-size:.85rem;margin-top:17px}
+.source-links a{background:#f2f5fa;padding:5px 10px;border:1px solid #dce4ef;border-radius:4px;text-decoration:none}
+
+.judgment{display:grid;grid-template-columns:1fr 1fr;gap:47px;padding:33px 0;margin:24px 0 6px}
+.judgment h2{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.13;letter-spacing:-.02em;margin-bottom:14px}
+.judgment h2 em{font-weight:400;color:var(--navy)}
+.judgment-intro>p:last-child{font-size:.94rem;line-height:1.7;color:var(--muted);max-width:500px}
+.decision-review{padding:24px 26px;background:#fff;border:1px solid #d9dfe9;border-top:3px solid #ac8045;border-radius:10px;align-self:start;box-shadow:0 6px 20px #1b365a04}
+.review-label{font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;color:#8c6836;font-weight:600;margin-bottom:11px}
+.decision-review>h3{font:400 1.8rem/1.2 var(--serif);color:var(--ink);margin-bottom:18px}
+.decision-review summary{font-size:.85rem;font-weight:600;color:var(--navy);border-top:1px solid var(--line);padding-top:13px;cursor:pointer}
+.review-point{padding-top:16px}
+.review-point h4{font-size:.86rem;font-weight:600;margin-bottom:3px;color:var(--navy)}
+.review-point p{font-size:.86rem;line-height:1.65;color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:15px;padding:17px 0 25px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer a{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+canvas{display:block;width:100%;height:195px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.77rem;margin-top:9px}
+.legend i{display:inline-block;width:13px;border-top:3px solid var(--color);vertical-align:middle;margin-right:4px}
+.retention-table{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:16px}
+.retention-table td,.retention-table th{padding:5px;border-bottom:1px solid var(--line);text-align:right}
+.retention-table th:first-child{text-align:left}
+.retention-table caption{text-align:left;margin-bottom:5px}
+
+@media(max-width:900px){.wrap{width:calc(100% - 42px)}.intro{padding:31px}.case{padding:24px}.case-top{flex-direction:column;align-items:start;gap:8px}.columns{gap:23px}.judgment{gap:29px}.cards button{padding:15px}}
+@media(max-width:710px){.columns,.judgment{grid-template-columns:1fr}.profile{align-items:start;gap:13px;flex-direction:column;padding:21px 0}.intro{padding:27px;margin-bottom:25px}.intro h1{font-size:2.9rem}.intro>p:last-child{font-size:.96rem}.cards{gap:8px}.cards button{padding:13px}.cards strong{font-size:.94rem}.cards span{font-size:.8rem}.case{padding:20px}.case-top h2{font-size:2rem}.evidence{padding:18px}.choose-title p{display:none}.judgment{gap:23px;padding-top:25px}.role{font-size:.82rem}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.top{padding:16px 0;flex-wrap:wrap;gap:8px}.top nav{font-size:.8rem;gap:17px}.intro{padding:25px 22px;border-radius:10px}.intro h1{font-size:2.5rem}.intro .eyebrow{font-size:.69rem}.intro>p:last-child{font-size:.93rem}.cards{grid-template-columns:1fr}.cards button{padding:12px 15px;gap:3px}.cards strong{font-size:1rem}.card-category{font-size:.65rem}.case{padding:17px}.case-top h2{font-size:1.8rem}.case-top .eyebrow{font-size:.65rem}.judgment h2{font-size:2.15rem}.decision-review{padding:22px}.profile-links{font-size:.8rem}.evidence{padding:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards button{transition:none;transform:none}}
+
+</style>
 </head>
 <body>
-  <a class="skip" href="#cases">Skip to cases</a>
-  <header class="top wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> The Decision Lab</a>
-    <nav aria-label="Main navigation"><a href="#cases">Cases</a><a href="#ai">AI &amp; judgment</a><a href="#about">About</a></nav>
-  </header>
-  <main id="top" class="wrap">
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">I’m Radha Jawale.</h2>
-        <p class="about-role">Product &amp; Digital Experience Analyst</p>
-        <dl class="impact-stats" aria-label="Professional impact">
-          <div><dt>Behavioral records consolidated</dt><dd>5M+</dd></div>
-          <div><dt>Less manual feedback review</dt><dd>80%</dd></div>
-          <div><dt>Feature releases evaluated with A/B tests</dt><dd>6+</dd></div>
-        </dl>
-      </div>
-      <div class="profile-links"><a href="https://www.linkedin.com/in/radha-jawale">LinkedIn</a><a href="https://github.com/rjawale2">GitHub</a><a href="https://github.com/rjawale2/ecommerce-analytics">GA4 project</a></div>
-    </section>
-    <section class="case-workbench impact-work" aria-labelledby="synchrony-title">
-      <h3 id="synchrony-title">Synchrony Financial · UX changes linked to 10% higher conversion</h3>
-      <ul class="impact-case">
-        <li><strong>Problem.</strong> Find where customers struggled in the digital journey.</li>
-        <li><strong>Approach.</strong> Combined SQL funnel analysis, Qualtrics VoC, and SUPR-Q surveys.</li>
-        <li><strong>Finding.</strong> Identified customer pain points and prioritized 5+ UX improvements.</li>
-        <li><strong>Impact.</strong> Evaluated A/B tests in Python. Findings informed UX changes associated with a 10% increase in conversion.</li>
-      </ul>
-    </section>
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Where would<br><em>I start?</em></h1>
-        <p class="intro">Three GA4 cases on where shoppers drop off, who returns, and what drives revenue.</p>
-        <a class="cta" href="#cases">Explore the cases <span class="arrow down" aria-hidden="true"></span></a>
-      </div>
-      <aside class="hero-data" aria-label="Checkout case preview">
-        <div class="hero-meta"><span><span class="dot"></span> CONVERSION</span><span>GA4 / BIGQUERY</span></div>
-        <p class="hero-note">Of 11,106 checkout sessions</p>
-        <strong>56.37<span>%</span></strong>
-        <p class="hero-note">recorded no purchase.</p>
-        <div class="split" aria-hidden="true"><i></i><i></i></div>
-        <div class="legend"><span><i></i> 6,261 without purchase</span><span><i></i> 4,845 with purchase</span></div>
-        <a href="#conversion">Investigate checkout <span class="arrow" aria-hidden="true"></span></a>
-      </aside>
-    </section>
-    <section id="cases" aria-labelledby="cases-title">
-      <div class="section-head">
-        <div><h2 id="cases-title">Choose a business problem</h2></div>
-      </div>
-      <nav class="case-links" aria-label="Business cases">
-        <a href="#conversion" data-case="conversion"><span>Conversion <b class="arrow" aria-hidden="true"></b></span><strong>56.37% checkout drop-off</strong></a>
-        <a href="#retention" data-case="retention"><span>Retention <b class="arrow" aria-hidden="true"></b></span><strong>6.68% vs. 3.32% week-one return</strong></a>
-        <a href="#performance" data-case="performance"><span>KPI diagnostics <b class="arrow" aria-hidden="true"></b></span><strong>70.1% higher recorded revenue</strong></a>
-      </nav>
-      <article id="case" class="case-workbench" aria-labelledby="case-title">
-        <div class="case-header"><p id="case-source" class="eyebrow"></p><h3 id="case-title" tabindex="-1"></h3><p id="case-description"></p></div>
-        <fieldset><legend id="filter-label"></legend><div id="filters"></div></fieldset>
-        <div id="result" class="work-area" aria-live="polite" aria-atomic="true"></div>
-        <details class="method"><summary>View Full SQL &amp; Statistical Breakdown →</summary><div id="method"></div></details>
-      </article>
-      <noscript>Enable JavaScript to use the case filters and view the analysis.</noscript>
-    </section>
-    <section id="ai" class="ai" aria-labelledby="ai-title">
-      <div>
-        <h2 id="ai-title">How I work with AI</h2>
-        <p>AI helps me find patterns faster. I verify what the data supports, recommend what’s worth doing, and measure what improves.</p>
-      </div>
-      <div class="ai-card">
-        <h3>Would I spend more on the holiday campaign?</h3>
-        <p>AI might credit the campaign for the 83% rise in recorded orders.</p>
-        <details>
-          <summary>Why I’d hold the budget steady</summary>
-          <p>Nov 1–10 had 368 purchase sessions and zero valid orders. I’d verify tracking and check whether the campaign contributed before recommending more spend.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap footer"><span>The Decision Lab</span><a href="#top">Back to top</a></footer>
+<a class="skip" href="#cases">Skip to business cases</a>
+<header class="wrap top"><a class="brand" href="#top">The Decision Lab</a><nav aria-label="Main navigation"><a href="#cases">Explore the lab</a><a href="#judgment">My approach</a></nav></header>
+<main class="wrap" id="top">
+<section class="profile" aria-labelledby="name"><div><h2 id="name">I’m Radha Jawale.</h2><p class="role">Product Analyst · Digital Analytics &amp; Customer Insights</p></div><div class="profile-links"><a href="https://www.linkedin.com/in/radha-jawale">LinkedIn</a><a href="https://github.com/rjawale2">GitHub</a></div></section>
+<section class="intro" aria-labelledby="intro-title">
+<p class="eyebrow">The Decision Lab · An interactive portfolio</p>
+<h1 id="intro-title">See how I work through a product problem.</h1>
+<p>I built this lab with public e-commerce data to show how I investigate customer behavior, weigh possible explanations, and recommend what to test. Choose a problem to follow the evidence to a decision.</p>
+</section>
+<section id="cases" aria-labelledby="choose-title">
+<div class="choose-title"><h2 id="choose-title">What would you like to investigate?</h2><p>Choose a case to follow my thinking</p></div>
+<div class="cards" role="group" aria-label="Choose a business problem">
+<button type="button" data-case="conversion" aria-pressed="true" aria-controls="case"><small class="card-category">Conversion</small><strong>Shoppers leave before buying</strong><span>Where would I focus the team’s effort?</span></button>
+<button type="button" data-case="retention" aria-pressed="false" aria-controls="case"><small class="card-category">Retention</small><strong>Visitors don’t come back</strong><span>Would I change the product or acquisition?</span></button>
+<button type="button" data-case="performance" aria-pressed="false" aria-controls="case"><small class="card-category">Business performance</small><strong>Revenue changes unexpectedly</strong><span>What would justify the next investment?</span></button>
+</div>
+<article class="case" id="case" aria-labelledby="case-title">
+<div class="case-top"><div><p class="eyebrow" id="case-skill"></p><h2 id="case-title"></h2></div><p>Public GA4 sample · 2020–21</p></div>
+<div class="columns">
+<div class="evidence"><h3 id="chart-title" class="chart-title"></h3><p id="chart-caption" class="chart-caption"></p><fieldset class="filters"><legend id="filter-label"></legend><div id="filters"></div></fieldset><div id="chart"></div><p id="chart-note" class="chart-note"></p></div>
+<div id="reasoning" class="reasoning"></div>
+</div>
+<details id="details" class="method"><summary>Read full analysis and SQL</summary><div id="technical" class="technical"></div></details>
+<p id="status" class="sr-only" role="status"></p>
+</article>
+<noscript>Enable JavaScript to explore the cases and charts.</noscript>
+</section>
+<section class="judgment" id="judgment" aria-labelledby="judgment-title">
+  <div class="judgment-intro">
+    <p class="eyebrow">Working with AI</p>
+    <h2 id="judgment-title">The answer is a start.<br><em>The decision is my work.</em></h2>
+    <p>AI can surface patterns and suggest a fix. I bring the judgment to question the brief, check the evidence, and decide with the team whether the change is worth making.</p>
+  </div>
+  <div class="decision-review">
+    <p class="review-label">A plausible first answer</p>
+    <h3>“Checkout loses shoppers.<br>Let’s redesign it.”</h3>
+    <details>
+      <summary>See what I’d bring to that decision</summary>
+      <div class="review-point"><h4>Question the brief</h4><p>I’d ask whether the problem needs a redesign, a payment fix, or better event tracking.</p></div>
+      <div class="review-point"><h4>Challenge the explanation</h4><p>I’d check whether device mix or missing purchase events could explain the pattern.</p></div>
+      <div class="review-point"><h4>Make the trade-off explicit</h4><p>I’d weigh the expected benefit against the team’s effort, agree on a test, and measure whether it helped.</p></div>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>Radha Jawale · The Decision Lab</span><a href="https://github.com/rjawale2/ecommerce-analytics">View the GA4 project</a></footer>
+<script>
+const source="https://github.com/rjawale2/ecommerce-analytics/blob/main/";
+const devices={
+"All devices":[11106,4845],"Desktop":[6392,2748],"Mobile":[4474,1993],"Tablet":[240,104]
+};
+const cohorts={
+"Nov 9":[16232,1085,507,416,400],"Nov 23":[20072,1020,533,318,152],"Dec 7":[28545,947,270,194,298]
+};
+const dollars=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const number=new Intl.NumberFormat("en-US");
+const pct=value=>value.toFixed(2)+"%";
+const get=id=>document.getElementById(id);
+const cases={
+conversion:{
+title:"I’d start where purchase intent is strongest.",chartTitle:"Checkout drop-off by device",caption:"Sessions that started checkout without a recorded purchase.",filter:"Focus on a device",options:Object.keys(devices),
+sections:option=>{
+const [starts,bought]=devices[option];
+const finding={
+"All devices":"More than half of checkout sessions had no recorded purchase. Desktop had the most incomplete checkouts.",
+"Desktop":"3,644 of 6,392 checkout sessions had no recorded purchase. Desktop’s drop-off rate was about 1.6 percentage points above mobile’s.",
+"Mobile":"2,481 of 4,474 checkout sessions had no recorded purchase. Mobile had the lowest drop-off rate of the three devices.",
+"Tablet":"136 of 240 checkout sessions had no recorded purchase. I’d check a longer period before prioritizing a tablet-specific fix."
+}[option];
+return [
+["My starting point",finding+" I’d prioritize checkout because these shoppers were close to buying."],
+["How I’d narrow it down","Check event order and compare exits around fees, form errors, and payment failures. I’d look for a specific cause worth testing."],
+["What I’d recommend","If exits cluster around shipping costs, test showing estimated costs earlier before committing to a full redesign."],
+["How I’d know it helped","Compare checkout completion in a randomized A/B test. Monitor revenue per assigned shopper as a guardrail."]
+];},
+note:"Device differences help set priorities. They do not explain why a shopper left.",
+technical:[
+["What the calculation shows","The export counts sessions with checkout and no purchase during the same visit. It checks co-occurrence, so I’d verify timestamp order. Overall, 6,261 of 11,106 checkout sessions had no recorded purchase."],
+["Why checkout before product pages?","Product view to cart had a higher drop-off rate, at 80.30%. I’d start with checkout because these shoppers showed later-stage intent. That choice could change with evidence about revenue opportunity, implementation effort, or product-page issues."],
+["Root-cause analysis","Check purchase tracking, device-level form and payment errors, and shipping-cost exposure where those events are available. If the necessary events are missing, define the tracking needed before drawing a conclusion."],
+["Proposed A/B test","Randomly assign eligible shoppers before the shipping-cost display differs. Primary KPI: purchase completion among all assigned shoppers. Guardrail: revenue per assigned shopper. Set the smallest worthwhile lift and required sample size before launch, then assess the confidence interval."],
+["Scope","The drop-off is an observed finding. The shipping-cost explanation and experiment are proposed follow-ups."]
+],links:[["Funnel SQL","SQL/08_funnel_by_device.sql"],["Device export","data/funnel_by_device.csv.csv"],["Tableau dashboard","Dashboards/Funnel.png"]]
+},
+retention:{
+title:"I’d check who arrived before changing the experience.",chartTitle:"Who came back over the next four weeks?",caption:"Visitors grouped by their first observed week in 2020.",filter:"Highlight a cohort",options:["Compare all",...Object.keys(cohorts)],
+sections:option=>{
+const finding={
+"Compare all":"The December cohort was larger, but fewer visitors returned the next week than in either November cohort.",
+"Nov 9":"The Nov 9 cohort had the highest return rate in week one and week four.",
+"Nov 23":"Week-one return was between the other cohorts, but week-four return was the lowest.",
+"Dec 7":"The largest cohort had the fewest week-one returners: 947 of 28,545."
+}[option];
+return [
+["My starting point",finding+" I’d check whether the audience changed before blaming the product."],
+["How I’d narrow it down","Compare return rates within the same acquisition channels. If the gap persists, check first-visit product views, cart activity, and feature rollouts."],
+["What I’d recommend","If product discovery is the issue, test clearer categories. If traffic mix explains the gap, review the campaigns bringing those visitors."],
+["How I’d know it helped","Measure next-week return rate with a holdout. Monitor first-visit purchases so a retention gain doesn’t hide a conversion loss."]
+];},
+note:"Returning visitors can skip a week and come back later. The chart measures weekly activity.",
+technical:[
+["Cohort definition","First observed week is the visitor’s first appearance within this sample. Weekly return rate is active visitors in a follow-up week divided by the original cohort size. Each displayed cohort has four weeks of follow-up."],
+["What I compared","Nov 9: 1,085 of 16,232 returned in week one (6.68%). Nov 23: 1,020 of 20,072 (5.08%). Dec 7: 947 of 28,545 (3.32%). These are visitor return rates, rather than subscription churn or repeat-purchase rates."],
+["Root-cause analysis","Use BigQuery SQL to compare return rates within acquisition channels. Then compare first-visit product views and cart activity. If release and exposure data are available, investigate whether a rollout affected specific groups. A cohort gap alone does not establish cause."],
+["Proposed test and guardrail","If behavioral evidence and customer feedback point to product discovery, A/B test clearer categories. Measure activity in the next calendar week consistently across groups, and monitor first-visit purchase rate."],
+["Scope","Channel comparisons, release checks, and customer feedback are proposed investigations."]
+],links:[["Cohort SQL","SQL/06_cohort_retention.sql"],["Cohort export","data/cohort_retention.csv.csv"]]
+},
+performance:{
+title:"I’d establish what drove growth before funding more of it.",chartTitle:"November and December performance",caption:"Recorded monthly totals from the daily GA4 export.",filter:"Choose a metric",options:["Gross revenue","Valid orders","Revenue per order"],
+sections:option=>{
+const finding={
+"Gross revenue":"Recorded revenue rose 70.1%. More orders outweighed lower revenue per order.",
+"Valid orders":"Recorded valid orders rose from 1,258 to 2,304. I’d check tracking before attributing the increase to a campaign.",
+"Revenue per order":"Average revenue per valid order fell from $73.90 to $68.65, even as total recorded revenue rose."
+}[option];
+return [
+["My starting point",finding+" I’d separate order volume from spend per order to understand the change."],
+["How I’d narrow it down","Verify November’s purchase records, then compare channel and category performance. The tracking discrepancy could distort the growth story."],
+["What I’d recommend","Hold off on a budget increase until the order counts reconcile and we can identify which activity contributed to growth."],
+["How I’d know it helped","If the team tests more spend, assess incremental revenue against cost. Monitor average order value and avoid crediting all growth to the campaign."]
+];},
+note:"November has 30 days and December has 31. Early-November order records need verification.",
+technical:[
+["Monthly totals","November: $92,964 gross purchase revenue and 1,258 valid orders. December: $158,166 and 2,304. Average gross revenue per valid order equals revenue divided by valid orders."],
+["Revenue decomposition","Holding November revenue per order fixed, 1,046 more orders add about $77,298. Lower revenue per order offsets about $12,096, leaving a $65,202 increase. This is an arithmetic breakdown, not a causal estimate."],
+["Data validation","Nov 1–10 had 368 sessions with a purchase event and zero valid orders. Review the valid-order definition, transaction IDs, and deduplication. Check the unequal month lengths and nearby weeks before interpreting a change in performance."],
+["Next business question","After validating order counts, compare channels on traffic and purchase-session rate. Compare categories on order volume and average revenue per order before deciding where a budget or product change is justified."]
+],links:[["Daily KPI SQL","SQL/07_overview_daily.sql"],["Daily export","data/overview_daily.csv.csv"]]
+}
+};
+let active="conversion",option="All devices";
+function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function bar(label,value,max,display,selected){const row=element("div",undefined,"bar"+(selected?" selected":""));const line=element("div",undefined,"bar-label");line.append(element("span",label),element("strong",display));const track=element("span",undefined,"track");track.setAttribute("aria-hidden","true");const fill=element("span",undefined,"fill");fill.style.width=(value/max*100)+"%";track.append(fill);row.append(line,track);return row;}
+function drawCohorts(canvas){
+const box=canvas.getBoundingClientRect();if(!box.width)return;
+const dpr=window.devicePixelRatio||1,w=box.width,h=195;canvas.width=w*dpr;canvas.height=h*dpr;
+const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+const left=34,right=w-12,top=12,bottom=170;
+ctx.font="12px system-ui";ctx.textBaseline="middle";
+for(const tick of [0,2,4,6,8]){const y=bottom-tick/8*(bottom-top);ctx.strokeStyle="#d9e1ec";ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillStyle="#536178";ctx.textAlign="right";ctx.fillText(tick+"%",left-7,y);}
+const palette=["#153b72","#997341","#7286a5"];
+Object.entries(cohorts).forEach(([name,values],i)=>{ctx.globalAlpha=option==="Compare all"||option===name?1:.25;ctx.strokeStyle=palette[i];ctx.lineWidth=option===name?3:2;ctx.beginPath();values.slice(1).forEach((value,k)=>{const x=left+k/3*(right-left),y=bottom-(100*value/values[0])/8*(bottom-top);k?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();values.slice(1).forEach((value,k)=>{ctx.fillStyle=palette[i];ctx.beginPath();ctx.arc(left+k/3*(right-left),bottom-(100*value/values[0])/8*(bottom-top),3.5,0,Math.PI*2);ctx.fill();});});
+ctx.globalAlpha=1;ctx.textAlign="center";ctx.fillStyle="#536178";for(let i=0;i<4;i++)ctx.fillText("Week "+(i+1),left+i/3*(right-left),188);
+}
+function showChart(){
+const target=get("chart");target.replaceChildren();
+if(active==="conversion"){for(const [name,[total,bought]]of Object.entries(devices)){if(name==="All devices")continue;const value=100*(total-bought)/total;target.append(bar(name,value,100,pct(value),name===option));}}
+if(active==="performance"){
+const vals=option==="Gross revenue"?[92964,158166]:option==="Valid orders"?[1258,2304]:[92964/1258,158166/2304];
+const max=option==="Gross revenue"?175000:option==="Valid orders"?2500:85;
+const format=option==="Gross revenue"?v=>dollars.format(v):option==="Valid orders"?v=>number.format(v):v=>"$"+v.toFixed(2);
+["November 2020","December 2020"].forEach((label,i)=>target.append(bar(label,vals[i],max,format(vals[i]),i===1)));
+}
+if(active==="retention"){
+const canvas=element("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Return rates for Nov 9, Nov 23, and Dec 7 cohorts over four weeks. Exact values are in the expandable analysis.");target.append(canvas);
+const legend=element("div",undefined,"legend");Object.keys(cohorts).forEach((name,i)=>{const text=element("span");const swatch=element("i");swatch.style.setProperty("--color",["#153b72","#997341","#7286a5"][i]);text.append(swatch,document.createTextNode(name));legend.append(text);});target.append(legend);drawCohorts(canvas);
+}
+}
+function update(announce=false){
+const config=cases[active];get("case-title").textContent=config.title;get("case-skill").textContent={conversion:"Funnel analysis · Prioritization · Experiment design",retention:"Cohort analysis · Segmentation · Hypothesis testing",performance:"Revenue decomposition · Data validation · Investment decisions"}[active];get("chart-title").textContent=config.chartTitle;get("chart-caption").textContent=config.caption;get("chart-note").textContent=config.note;
+get("reasoning").replaceChildren(...config.sections(option).map(([title,text],index)=>{const row=element("div",undefined,index===3?"decision":undefined);row.append(element("h3",title),element("p",text));return row;}));
+showChart();
+const technical=get("technical");technical.replaceChildren();
+for(const [title,text]of config.technical){technical.append(element("h3",title),element("p",text));}
+if(active==="retention"){
+const table=element("table",undefined,"retention-table");table.append(element("caption","Weekly return rates"));const header=element("tr");["Cohort","Week 1","Week 2","Week 3","Week 4"].forEach(label=>{const th=element("th",label);th.scope="col";header.append(th);});const head=element("thead");head.append(header);table.append(head);const body=element("tbody");Object.entries(cohorts).forEach(([name,values])=>{const row=element("tr");const label=element("th",name);label.scope="row";row.append(label);values.slice(1).forEach(v=>row.append(element("td",pct(v/values[0]*100))));body.append(row);});table.append(body);technical.append(table);
+}
+const links=element("div",undefined,"source-links");config.links.forEach(([label,path])=>{const link=element("a",label);link.href=source+path;links.append(link);});technical.append(links);
+if(announce)get("status").textContent=config.title+" "+option+". "+config.sections(option)[0][1];
+}
+function selectCase(id){
+active=id;option=cases[id].options[0];document.querySelectorAll("[data-case]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.case===id)));
+get("filter-label").textContent=cases[id].filter;get("filters").replaceChildren(...cases[id].options.map(name=>{const button=element("button",name);button.type="button";button.setAttribute("aria-pressed",String(option===name));button.addEventListener("click",()=>{option=name;get("filters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));update(true);});return button;}));get("details").open=false;update();
+}
+document.querySelectorAll("[data-case]").forEach(button=>button.addEventListener("click",()=>{selectCase(button.dataset.case);get("status").textContent=cases[active].title;}));
+let timer;window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{if(active==="retention")showChart();},100);});
+selectCase("conversion");
+</script>
 </body>
 </html>
